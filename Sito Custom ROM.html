@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Custom ROMs — LineageOS / crDroid / EvolutionX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f7fcfb;--fg:#0b1220;--muted:#4b5863;--card:#fff;--accent:#5dd0b7;--soft:#eef6f5}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Poppins',system-ui,Segoe UI,Arial,sans-serif;background:linear-gradient(180deg,#f0fdfa 0%,#e6fbf8 60%);color:var(--fg);font-size:18px}
+    .topbar{padding:18px 26px}
+    .topbar h1{margin:0;font-size:1.5rem}
+    .subtitle{margin:6px 0 0;color:var(--muted);font-weight:300}
+    .container{display:grid;grid-template-columns:260px 1fr;gap:18px;padding:22px}
+    .cards{display:flex;flex-direction:column;gap:10px;position:sticky;top:22px;align-self:start;z-index:20}
+    .card{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:10px;padding:12px;border:1px solid rgba(11,18,32,0.04);cursor:pointer;transition:transform .14s ease,box-shadow .14s ease}
+    .card .icon{font-size:1.1rem}
+    .card.active{background:linear-gradient(90deg,var(--soft),#fff);box-shadow:0 12px 30px rgba(45,208,180,0.06);border:1px solid rgba(45,208,180,0.12)}
+    .card:hover{transform:translateY(-4px)}
+    .content{background:#fff;padding:20px;border-radius:12px;border:1px solid rgba(11,18,32,0.04);min-height:360px}
+    .page{display:none}
+    .page.show{display:block;animation:fadeIn .26s ease}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    h2{margin-top:0}
+    p,li{color:var(--muted);line-height:1.6}
+    .feature{background:var(--soft);padding:12px;border-radius:8px;margin:8px 0;border:1px solid rgba(11,18,32,0.03)}
+    .devices-tabs{display:flex;gap:8px;margin:12px 0}
+    .tab{padding:8px 12px;border-radius:8px;background:#fff;border:1px solid rgba(11,18,32,0.04);cursor:pointer}
+    .tab.active{background:linear-gradient(90deg,var(--soft),#fff);border:1px solid rgba(45,208,180,0.12)}
+    .not-ready{padding:18px;border-radius:8px;border:1px dashed rgba(11,18,32,0.06);background:#fbfffe;color:var(--muted);font-weight:500}
+    .warning{background:#fff5f5;border:1px solid #ffd2d2;padding:12px;border-radius:8px;color:#7a1f1f}
+    details{margin-top:10px}
+    pre.code{background:#f7fffd;padding:12px;border-radius:8px;overflow:auto;border:1px solid rgba(11,18,32,0.04)}
+    .footer{text-align:center;padding:12px;color:var(--muted);font-size:0.95rem;margin-top:12px}
+    @media(max-width:880px){.container{grid-template-columns:1fr;padding:12px}.cards{flex-direction:row;overflow:auto;position:static}.card{flex:0 0 auto}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Custom ROMs: LineageOS, crDroid, EvolutionX</h1>
+    <p class="subtitle">Panoramica, differenze, rischi e compatibilità</p>
+  </header>
+
+  <main class="container">
+    <nav class="cards" aria-label="Sezioni">
+      <button class="card active" data-target="home" aria-pressed="true"><span class="icon">🏠</span><span class="label">Home</span></button>
+      <button class="card" data-target="lineage"><span class="icon">🌿</span><span class="label">LineageOS</span></button>
+      <button class="card" data-target="crdroid"><span class="icon">⚙️</span><span class="label">crDroid</span></button>
+      <button class="card" data-target="evolutionx"><span class="icon">✨</span><span class="label">EvolutionX</span></button>
+      <button class="card" data-target="devices"><span class="icon">📱</span><span class="label">Dispositivi</span></button>
+      <button class="card" data-target="risks"><span class="icon">⚠️</span><span class="label">Rischi & Consigli</span></button>
+    </nav>
+
+    <section class="content">
+      <article id="home" class="page show">
+        <h2>Benvenuto</h2>
+        <p>Questa mini-guida confronta tre popolari custom ROM: <strong>LineageOS</strong> (origine), <strong>crDroid</strong> e <strong>EvolutionX</strong> (varianti). Usa le caselle a sinistra per navigare tra le sezioni.</p>
+        <div class="feature">
+          <strong>Che cosa sono le custom ROM?</strong>
+          <p>Le custom ROM sostituiscono il sistema operativo del tuo dispositivo con una versione modificata di Android, spesso offrendo aggiornamenti, personalizzazioni e rimozione di bloatware.</p>
+        </div>
+        <div class="feature">
+          <strong>Come usare questa guida</strong>
+          <ul>
+            <li>Leggi la sezione della ROM che ti interessa per capire filosofia e caratteristiche.</li>
+            <li>Controlla sempre la pagina "Dispositivi" per verificare la compatibilità del tuo modello (qui al momento è segnata come non disponibile).</li>
+            <li>Segui i consigli nella sezione "Rischi &amp; Consigli" prima di tentare qualsiasi installazione.</li>
+          </ul>
+        </div>
+        <div class="feature">
+          <strong>Link utili rapidi</strong>
+          <ul>
+            <li><a href="https://lineageos.org/" target="_blank" rel="noopener">Sito ufficiale LineageOS</a></li>
+            <li><a href="https://crdroid.net/" target="_blank" rel="noopener">Sito ufficiale crDroid</a></li>
+            <li><a href="https://evolution-x.org/" target="_blank" rel="noopener">Sito ufficiale EvolutionX</a></li>
+          </ul>
+        </div>
+      </article>
+
+      <article id="lineage" class="page">
+        <h2>LineageOS</h2>
+        <p>LineageOS è il progetto fork nato da CyanogenMod. È conosciuto per stabilità, aggiornamenti regolari e ampia compatibilità con dispositivi.</p>
+        <p class="note">I nomi dei dispositivi sono scritti come riportati sui rispettivi siti ufficiali.</p>
+        <div class="feature"><strong>Caratteristiche</strong><p>Focus su stabilità, privacy, e supporto comunitario. Interfaccia pulita con opzioni essenziali.</p></div>
+        <div class="feature"><strong>Per chi è</strong><p>Utenti che cercano una ROM affidabile e vicino ad Android stock con miglioramenti.</p></div>
+        <div class="feature">
+          <strong>Storia e manutenzione</strong>
+          <p>LineageOS continua lo sviluppo di CyanogenMod; riceve aggiornamenti di sicurezza e build community-driven. Le build ufficiali sono mantenute dal team e dai contributori per molti dispositivi popolari.</p>
+        </div>
+        <div class="feature">
+          <strong>Pro e contro</strong>
+          <ul>
+            <li><strong>Pro:</strong> stabilità, aggiornamenti regolari, ampia compatibilità.</li>
+            <li><strong>Contro:</strong> meno opzioni di personalizzazione rispetto a ROM fortemente modificate.</li>
+          </ul>
+        </div>
+        <div class="feature">
+          <strong>Note di installazione</strong>
+          <p>Verifica la pagina di download per il tuo device, usa una recovery come TWRP, e segui la procedura ufficiale per wipe e flashing.</p>
+        </div>
+      </article>
+
+      <article id="crdroid" class="page">
+        <h2>crDroid</h2>
+        <p>crDroid è basata su LineageOS ma aggiunge molte opzioni di personalizzazione, feature extra e ottimizzazioni per prestazioni.</p>
+        <p class="note">I nomi dei dispositivi sono scritti come riportati sui rispettivi siti ufficiali.</p>
+        <div class="feature"><strong>Differenze rispetto a LineageOS</strong><p>Più personalizzazioni UI, tweak per prestazioni, set di opzioni aggiuntive. Può essere meno 'stock' ma più ricca di funzionalità.</p></div>
+        <div class="feature"><strong>Per chi è</strong><p>Utenti che vogliono personalizzare approfonditamente il proprio device.</p></div>
+        <div class="feature">
+          <strong>Funzionalità tipiche</strong>
+          <ul>
+            <li>Opzioni avanzate per barra di stato e lockscreen</li>
+            <li>Controlli per prestazioni e gestione batteria</li>
+            <li>Temi, toggles aggiuntivi e personalizzazioni estese</li>
+          </ul>
+        </div>
+        <div class="feature">
+          <strong>Pro e contro</strong>
+          <ul>
+            <li><strong>Pro:</strong> grande flessibilità e ricchezza di opzioni.</li>
+            <li><strong>Contro:</strong> più modifiche possono portare a bug occasionali o comportamenti non previsti su device meno popolari.</li>
+          </ul>
+        </div>
+        <div class="feature">
+          <strong>Consiglio pratico</strong>
+          <p>Se vuoi crDroid per le opzioni, controlla il changelog della build e le issue note per il tuo dispositivo prima di installare.</p>
+        </div>
+      </article>
+
+      <article id="evolutionx" class="page">
+        <h2>EvolutionX</h2>
+        <p>EvolutionX deriva anch'essa da Lineage/Android Open Source Project e punta a bilanciare estetica e funzionalità, offrendo un'esperienza curata e ricca di tweak.</p>
+        <p class="note">I nomi dei dispositivi sono scritti come riportati sui rispettivi siti ufficiali.</p>
+        <div class="feature"><strong>Differenze</strong><p>Interfaccia spesso più curata, set di funzionalità orientate all'estetica e alla UX, meno estremismi nelle personalizzazioni rispetto a crDroid.</p></div>
+        <div class="feature"><strong>Per chi è</strong><p>Utenti che desiderano un'esperienza visiva rifinita con buone funzionalità pronte all'uso.</p></div>
+        <div class="feature">
+          <strong>Caratteristiche distintive</strong>
+          <ul>
+            <li>Attenzione al design e all'usabilità</li>
+            <li>Feature selezionate per migliorare l'esperienza senza eccedere</li>
+            <li>Build spesso curate per estetica e stabilità</li>
+          </ul>
+        </div>
+        <div class="feature">
+          <strong>Pro e contro</strong>
+          <ul>
+            <li><strong>Pro:</strong> ottimo equilibrio tra estetica e funzionalità, generalmente stabile.</li>
+            <li><strong>Contro:</strong> meno opzioni per chi vuole tweak estremi rispetto a crDroid.</li>
+          </ul>
+        </div>
+        <div class="feature">
+          <strong>Quando preferirla</strong>
+          <p>Scegli EvolutionX se vuoi un look curato senza dover configurare troppe impostazioni manualmente.</p>
+        </div>
+      </article>
+
+      <article id="devices" class="page">
+        <h2>Dispositivi compatibili</h2>
+        <p>Seleziona una ROM per vedere i modelli compatibili.</p>
+        <div class="feature">
+          <strong>Nota generale:</strong>
+          <p>I nomi sono scritti come riportati sui siti ufficiali delle rispettive ROM. Se un modello Poco o Realme non compare nella propria sezione, cerca nella sezione Xiaomi. Se un modello Lenovo non compare nella propria sezione, cerca nella sezione Motorola.</p>
+        </div>
+        <div class="devices-tabs">
+          <button class="tab active" data-which="lineage">LineageOS</button>
+          <button class="tab" data-which="crdroid">crDroid</button>
+          <button class="tab" data-which="evolutionx">EvolutionX</button>
+        </div>
+        <div id="devices-content">
+          <div class="rom-block" data-rom="lineage">
+            <h3>LineageOS - Marche e modelli</h3>
+            <div class="brand-list">
+              <details><summary>Asus</summary>
+                <ul>
+                  <li>Zenfone 5Z</li>
+                  <li>Zenfone 8</li>
+                </ul>
+              </details>
+              <details><summary>Essential</summary>
+                <ul>
+                  <li>PH-1</li>
+                </ul>
+              </details>
+              <details><summary>F(x)tec</summary>
+                <ul>
+                  <li>Pro1</li>
+                  <li>Pro1x</li>
+                </ul>
+              </details>
+              <details><summary>Fairphone</summary>
+                <ul>
+                  <li>Fairphone 3</li>
+                  <li>Fairphone 4</li>
+                  <li>Fairphone 5</li>
+                </ul>
+              </details>
+              <details><summary>Google</summary>
+                <ul>
+                  <li>Pixel</li>
+                  <li>Pixel 2</li>
+                  <li>Pixel 2 XL</li>
+                  <li>Pixel 3</li>
+                  <li>Pixel 3 XL</li>
+                  <li>Pixel 3a</li>
+                  <li>Pixel 3a XL</li>
+                  <li>Pixel 4</li>
+                  <li>Pixel 4 XL</li>
+                  <li>Pixel 4a</li>
+                  <li>Pixel 4a 5G</li>
+                  <li>Pixel 5</li>
+                  <li>Pixel 5a</li>
+                  <li>Pixel 6</li>
+                  <li>Pixel 6 Pro</li>
+                  <li>Pixel 6a</li>
+                  <li>Pixel 7</li>
+                  <li>Pixel 7 Pro</li>
+                  <li>Pixel 7a</li>
+                  <li>Pixel 8</li>
+                  <li>Pixel 8 Pro</li>
+                  <li>Pixel 8a</li>
+                  <li>Pixel 9</li>
+                  <li>Pixel 9 Pro</li>
+                  <li>Pixel 9 Pro Fold</li>
+                  <li>Pixel 9 Pro XL</li>
+                  <li>Pixel 9a</li>
+                  <li>Pixel Fold</li>
+                  <li>Pixel Tablet</li>
+                  <li>Pixel XL</li>
+                </ul>
+              </details>
+              <details><summary>Lenovo</summary>
+                <ul>
+                  <li>Z5 Pro GT</li>
+                  <li>Z6 Pro</li>
+                </ul>
+              </details>
+              <details><summary>LG</summary>
+                <ul>
+                  <li>G7 ThinQ</li>
+                  <li>Stylo 3</li>
+                  <li>V30</li>
+                  <li>V35 ThinQ</li>
+                  <li>V40 ThinQ</li>
+                  <li>V60 ThinQ</li>
+                  <li>Velvet</li>
+                </ul>
+              </details>
+              <details><summary>Motorola</summary>
+                <ul>
+                  <li>Defy 2021</li>
+                  <li>Edge 20</li>
+                  <li>Edge 20 Pro</li>
+                  <li>Edge 2021</li>
+                  <li>Edge 2024</li>
+                  <li>Edge 30</li>
+                  <li>Edge 30 Fusion</li>
+                  <li>Edge 30 Neo</li>
+                  <li>Edge 30 Ultra</li>
+                  <li>Edge 40 Pro</li>
+                  <li>Edge S</li>
+                  <li>Moto E7 Plus</li>
+                  <li>Moto G 5G</li>
+                  <li>Moto G 5G (2024)</li>
+                  <li>Moto G 5G Plus</li>
+                  <li>Moto G Power 2021</li>
+                  <li>Moto G Stylus 5G</li>
+                  <li>Moto G Stylus 5G (2022)</li>
+                  <li>Moto G10</li>
+                  <li>Moto G200 5G</li>
+                  <li>Moto G30</li>
+                  <li>Moto G32</li>
+                  <li>Moto G34 5G</li>
+                  <li>Moto G42</li>
+                  <li>Moto G52</li>
+                  <li>Moto G6 Plus</li>
+                  <li>Moto G7</li>
+                  <li>Moto G7 Play</li>
+                  <li>Moto G7 Plus</li>
+                  <li>Moto G7 Power</li>
+                  <li>Moto G82 5G</li>
+                  <li>Moto G84 5G</li>
+                  <li>Moto G9 Play</li>
+                  <li>Moto G9 Power</li>
+                  <li>Moto X4</li>
+                  <li>Moto Z2 Force</li>
+                  <li>Moto Z3</li>
+                  <li>Moto Z3 Play</li>
+                  <li>One Action</li>
+                  <li>One Vision</li>
+                  <li>ThinkPhone by Motorola</li>
+                </ul>
+              </details>
+              <details><summary>Nokia</summary>
+                <ul>
+                  <li>Nokia 6.1 (2018)</li>
+                  <li>Nokia 7 Plus</li>
+                  <li>Nokia 8</li>
+                </ul>
+              </details>
+              <details><summary>Nothing</summary>
+                <ul>
+                  <li>Nothing Phone (1)</li>
+                  <li>Nothing Phone (2)</li>
+                </ul>
+              </details>
+              <details><summary>Nubia</summary>
+                <ul>
+                  <li>Nubia Mini 5G</li>
+                  <li>Red Magic 5G</li>
+                  <li>Red Magic Mars</li>
+                  <li>Nubia X</li>
+                  <li>Z17</li>
+                  <li>Z18</li>
+                </ul>
+              </details>
+              <details><summary>OnePlus</summary>
+                <ul>
+                  <li>OnePlus 11 5G</li>
+                  <li>OnePlus 12</li>
+                  <li>OnePlus 12R</li>
+                  <li>OnePlus 13</li>
+                  <li>OnePlus 13R</li>
+                  <li>OnePlus 5</li>
+                  <li>OnePlus 5T</li>
+                  <li>OnePlus 6</li>
+                  <li>OnePlus 6T</li>
+                  <li>OnePlus 7</li>
+                  <li>OnePlus 7 Pro</li>
+                  <li>OnePlus 7T</li>
+                  <li>OnePlus 7T Pro</li>
+                  <li>OnePlus 8</li>
+                  <li>OnePlus 8 Pro</li>
+                  <li>OnePlus 8T</li>
+                  <li>OnePlus 9</li>
+                  <li>OnePlus 9 Pro</li>
+                  <li>OnePlus 9R</li>
+                  <li>OnePlus 9RT</li>
+                  <li>OnePlus Ace 3</li>
+                  <li>OnePlus Ace 3 Pro</li>
+                  <li>OnePlus Ace 3V</li>
+                  <li>OnePlus Ace 5</li>
+                  <li>OnePlus Nord 4</li>
+                  <li>OnePlus Nord 5</li>
+                  <li>OnePlus Nord CE 2 Lite 5G</li>
+                  <li>OnePlus Nord CE 3 Lite 5G</li>
+                  <li>OnePlus Nord CE 4</li>
+                  <li>OnePlus Nord N20</li>
+                  <li>OnePlus Nord N200</li>
+                  <li>OnePlus Pad 2 Pro</li>
+                  <li>OnePlus Pad Pro</li>
+                </ul>
+              </details>
+              <details><summary>Razer</summary>
+                <ul>
+                  <li>Razer Edge 5G</li>
+                  <li>Razer Phone</li>
+                  <li>Razer Phone 2</li>
+                </ul>
+              </details>
+              <details><summary>Realme</summary>
+                <ul>
+                  <li>Realme 10 Pro 5G</li>
+                  <li>Realme 9 Pro 5G</li>
+                </ul>
+              </details>
+              <details><summary>Nintendo</summary>
+                <ul>
+                  <li>Switch (v1)</li>
+                </ul>
+              </details>
+              <details><summary>Samsung</summary>
+                <ul>
+                  <li>Galaxy A21s</li>
+                  <li>Galaxy A52 (4G)</li>
+                  <li>Galaxy A52s 5G</li>
+                  <li>Galaxy A71</li>
+                  <li>Galaxy A72</li>
+                  <li>Galaxy A73 5G</li>
+                  <li>Galaxy F62</li>
+                  <li>Galaxy M52 5G</li>
+                  <li>Galaxy Note10</li>
+                  <li>Galaxy Note10 5G</li>
+                  <li>Galaxy Note10+</li>
+                  <li>Galaxy Note10+ 5G</li>
+                  <li>Galaxy S10</li>
+                  <li>Galaxy S10 5G</li>
+                  <li>Galaxy S10+</li>
+                  <li>Galaxy S10e</li>
+                  <li>Galaxy S20 (4G / 5G)</li>
+                  <li>Galaxy S20 FE (Exynos)</li>
+                  <li>Galaxy S20 FE (Snapdragon)</li>
+                  <li>Galaxy S20 Ultra 5G</li>
+                  <li>Galaxy S20+ (4G / 5G)</li>
+                  <li>Galaxy Tab A 8.0 (2019)</li>
+                  <li>Galaxy Tab A7 10.4 (2020) LTE</li>
+                  <li>Galaxy Tab A7 10.4 (2020) Wi‑Fi</li>
+                  <li>Galaxy Tab S5e LTE</li>
+                  <li>Galaxy Tab S5e Wi‑Fi</li>
+                  <li>Galaxy Tab S6 Lite LTE</li>
+                  <li>Galaxy Tab S6 Lite Wi‑Fi</li>
+                  <li>Galaxy Tab S7 LTE</li>
+                  <li>Galaxy Tab S7 Wi‑Fi</li>
+                </ul>
+              </details>
+              <details><summary>Shift</summary>
+                <ul>
+                  <li>Shift6mq</li>
+                </ul>
+              </details>
+              <details><summary>Solana</summary>
+                <ul>
+                  <li>Saga</li>
+                </ul>
+              </details>
+              <details><summary>Sony</summary>
+                <ul>
+                  <li>Xperia 1 II</li>
+                  <li>Xperia 1 III</li>
+                  <li>Xperia 1 IV</li>
+                  <li>Xperia 1 V</li>
+                  <li>Xperia 10</li>
+                  <li>Xperia 10 IV</li>
+                  <li>Xperia 10 Plus</li>
+                  <li>Xperia 10 V</li>
+                  <li>Xperia 5 II</li>
+                  <li>Xperia 5 III</li>
+                  <li>Xperia 5 IV</li>
+                  <li>Xperia 5 V</li>
+                  <li>Xperia XA2</li>
+                  <li>Xperia XA2 Plus</li>
+                  <li>Xperia XA2 Ultra</li>
+                  <li>Xperia XZ2</li>
+                  <li>Xperia XZ2 Compact</li>
+                  <li>Xperia XZ2 Premium</li>
+                  <li>Xperia XZ3</li>
+                </ul>
+              </details>
+              <details><summary>Vsmart</summary>
+                <ul>
+                  <li>Joy 3</li>
+                </ul>
+              </details>
+              <details><summary>Xiaomi/Redmi/POCO</summary>
+                <ul>
+                  <li>Xiaomi 11 Lite 5G NE</li>
+                  <li>Xiaomi 12</li>
+                  <li>Xiaomi 12 Pro</li>
+                  <li>Xiaomi 12S</li>
+                  <li>Xiaomi 12S Pro</li>
+                  <li>Xiaomi 12S Ultra</li>
+                  <li>Xiaomi 12T Pro</li>
+                  <li>Xiaomi 13</li>
+                  <li>Xiaomi 13 Pro</li>
+                  <li>Black Shark</li>
+                  <li>Mi 10</li>
+                  <li>Mi 10 Pro</li>
+                  <li>Mi 10S</li>
+                  <li>Mi 10T</li>
+                  <li>Mi 10T Lite 5G</li>
+                  <li>Mi 11 Lite 5G</li>
+                  <li>Mi 11i</li>
+                  <li>Mi 5</li>
+                  <li>Mi 5s Plus</li>
+                  <li>Mi 6</li>
+                  <li>Mi 8</li>
+                  <li>Mi 8 Explorer Edition</li>
+                  <li>Mi 8 Pro</li>
+                  <li>Mi 9 SE</li>
+                  <li>Mi 9T</li>
+                  <li>Mi CC9</li>
+                  <li>Mi CC9 Meitu Edition</li>
+                  <li>Mi Mix 2</li>
+                  <li>Mi Mix 2S</li>
+                  <li>Mi Mix 3</li>
+                  <li>Mi Note 10</li>
+                  <li>Mi Note 2</li>
+                  <li>Mi Mix Fold 2</li>
+                  <li>Poco F1</li>
+                  <li>Poco F2 Pro</li>
+                  <li>Poco F3</li>
+                  <li>Poco F4</li>
+                  <li>Poco F5 Global</li>
+                  <li>Poco F5 Pro</li>
+                  <li>Poco F6 Pro</li>
+                  <li>Poco M2 Pro</li>
+                  <li>Poco X3 NFC</li>
+                  <li>Poco X3 Pro</li>
+                  <li>Redmi 12C</li>
+                  <li>Redmi 3S</li>
+                  <li>Redmi 4A</li>
+                  <li>Redmi 7A</li>
+                  <li>Redmi K60 Pro</li>
+                  <li>Redmi Note 10 Pro</li>
+                  <li>Redmi Note 10S</li>
+                  <li>Redmi Note 13 Pro 5G</li>
+                  <li>Redmi Note 7 Pro</li>
+                  <li>Redmi Note 8</li>
+                </ul>
+              </details>
+              <details><summary>ZTE</summary>
+                <ul>
+                  <li>Axon 9 Pro</li>
+                </ul>
+              </details>
+            </div>
+          </div>
+
+          <div class="rom-block" data-rom="crdroid" style="display:none">
+            <h3>crDroid - Marche e modelli</h3>
+            <p class="note"><strong>I dispositivi mostrati sono solo quelli ancora supportati da crDroid (aggiornato al 05/03/2026).</strong></p>
+            <div class="brand-list">
+              <details><summary>Google</summary>
+                <ul>
+                  <li>Pixel 8a</li>
+                  <li>Pixel 5a</li>
+                  <li>Pixel 3</li>
+                  <li>Pixel 3a XL</li>
+                  <li>Pixel 4a 5G</li>
+                  <li>Pixel 9 Pro</li>
+                  <li>Pixel 7 Pro</li>
+                  <li>Pixel 9 Pro Fold</li>
+                  <li>Pixel 3 XL</li>
+                  <li>Pixel 8 Pro</li>
+                  <li>Pixel 9 Pro XL</li>
+                  <li>Pixel 7a</li>
+                  <li>Pixel 6</li>
+                  <li>Pixel 7</li>
+                  <li>Pixel 5</li>
+                  <li>Pixel 3a</li>
+                  <li>Pixel 8</li>
+                  <li>Pixel 2 XL</li>
+                  <li>Pixel 9a</li>
+                  <li>Pixel 9</li>
+                  <li>Pixel 2</li>
+                </ul>
+              </details>
+              <details><summary>Lenovo</summary>
+                <ul>
+                  <li>Lenovo Z6 Pro</li>
+                </ul>
+              </details>
+              <details><summary>Motorola</summary>
+                <ul>
+                  <li>Moto G7 Play</li>
+                  <li>Moto G32</li>
+                  <li>Moto Edge 30</li>
+                  <li>Moto G (2024)</li>
+                  <li>Moto G42</li>
+                  <li>Moto G 5G</li>
+                  <li>Moto G100</li>
+                  <li>Moto G7 Power</li>
+                  <li>Moto Edge 20 Pro</li>
+                  <li>Moto G52</li>
+                  <li>Moto G7</li>
+                </ul>
+              </details>
+              <details><summary>Nintendo</summary>
+                <ul>
+                  <li>Nintendo Switch (v1)</li>
+                </ul>
+              </details>
+              <details><summary>Nokia</summary>
+                <ul>
+                  <li>Nokia 6.1 (2018)</li>
+                </ul>
+              </details>
+              <details><summary>Nothing</summary>
+                <ul>
+                  <li>Nothing Phone (2)</li>
+                  <li>Nothing Phone (1)</li>
+                </ul>
+              </details>
+              <details><summary>OnePlus</summary>
+                <ul>
+                  <li>OnePlus 12R</li>
+                  <li>OnePlus Ace 3</li>
+                  <li>OnePlus Ace 3V</li>
+                  <li>OnePlus Nord 4</li>
+                  <li>OnePlus Nord CE 4</li>
+                  <li>OnePlus Pad 2</li>
+                  <li>OnePlus 5</li>
+                  <li>OnePlus Ace 3 Pro</li>
+                  <li>OnePlus 13</li>
+                  <li>OnePlus 5T</li>
+                  <li>OnePlus 6</li>
+                  <li>OnePlus Pad 3</li>
+                  <li>OnePlus 6T</li>
+                  <li>OnePlus 13R</li>
+                  <li>OnePlus Ace 5</li>
+                  <li>OnePlus 7 Pro</li>
+                  <li>OnePlus 7</li>
+                  <li>OnePlus 7T Pro</li>
+                  <li>OnePlus 7T</li>
+                  <li>OnePlus 8</li>
+                  <li>OnePlus 8 Pro</li>
+                  <li>OnePlus 8T</li>
+                  <li>OnePlus 9</li>
+                  <li>OnePlus 9 Pro</li>
+                  <li>OnePlus Nord 5</li>
+                  <li>OnePlus 11 5G</li>
+                  <li>OnePlus 12</li>
+                  <li>OnePlus Ace 2 Pro</li>
+                </ul>
+              </details>
+              <details><summary>Poco</summary>
+                <ul>
+                  <li>Poco F3</li>
+                  <li>Pocophone F1</li>
+                  <li>Poco F2 Pro</li>
+                  <li>Poco F5</li>
+                  <li>Poco F5 Pro (K60)</li>
+                  <li>Poco F4</li>
+                  <li>Poco F7</li>
+                  <li>Poco F6</li>
+                  <li>Poco X2</li>
+                  <li>Poco X5 Pro 5G</li>
+                  <li>Poco X3 NFC</li>
+                  <li>Poco X3 Pro</li>
+                </ul>
+              </details>
+              <details><summary>Realme</summary>
+                <ul>
+                  <li>Realme C3 / Narzo 10A</li>
+                  <li>Realme 6 Pro</li>
+                  <li>Realme 7 Pro</li>
+                  <li>Realme GT Master Edition</li>
+                  <li>Realme 6</li>
+                  <li>Realme 6i</li>
+                  <li>Realme 6s</li>
+                  <li>Realme 5</li>
+                  <li>Realme 5i</li>
+                  <li>Realme 5s</li>
+                  <li>Realme 7</li>
+                  <li>Narzo 20 Pro</li>
+                  <li>Narzo 30</li>
+                </ul>
+              </details>
+              <details><summary>Redmi</summary>
+                <ul>
+                  <li>Redmi 9A</li>
+                  <li>Redmi Note 13 Pro 5G</li>
+                  <li>Redmi Note 8 / 8T</li>
+                  <li>Redmi 9</li>
+                  <li>Redmi 9S series</li>
+                  <li>Redmi Note 10</li>
+                  <li>Redmi K20 Pro / Mi 9T Pro</li>
+                  <li>Redmi 4A / 5A</li>
+                  <li>Redmi Note 12 Pro 5G</li>
+                  <li>Redmi Note 13 4G / NFC</li>
+                  <li>Redmi 12 5G</li>
+                  <li>Redmi Note 11</li>
+                  <li>Redmi Note 12 5G / Poco X5</li>
+                  <li>Redmi Note 10 Pro / Max</li>
+                  <li>Redmi Note 12 Pro 4G</li>
+                  <li>Redmi Note 12 4G / NFC</li>
+                </ul>
+              </details>
+              <details><summary>Samsung</summary>
+                <ul>
+                  <li>Galaxy A20</li>
+                  <li>Galaxy A21s</li>
+                  <li>Galaxy A51 (4G)</li>
+                  <li>Galaxy A52</li>
+                  <li>Galaxy A52 (5G)</li>
+                  <li>Galaxy A70</li>
+                  <li>Galaxy A71 (4G)</li>
+                  <li>Galaxy A72</li>
+                  <li>Galaxy A73 5G</li>
+                  <li>Galaxy S10e</li>
+                  <li>Galaxy S10</li>
+                  <li>Galaxy S10+</li>
+                  <li>Galaxy S10 5G</li>
+                  <li>Galaxy Note10</li>
+                  <li>Galaxy Note10 5G</li>
+                  <li>Galaxy Note10+</li>
+                  <li>Galaxy Note10+ 5G</li>
+                  <li>Galaxy S23</li>
+                  <li>Galaxy F41</li>
+                  <li>Galaxy F62 / M62</li>
+                  <li>Galaxy M21</li>
+                  <li>Galaxy M31</li>
+                  <li>Galaxy M31s</li>
+                  <li>Galaxy M52 5G</li>
+                  <li>Galaxy S20 FE (Exynos)</li>
+                </ul>
+              </details>
+              <details><summary>Sony</summary>
+                <ul>
+                  <li>Xperia 5 V</li>
+                </ul>
+              </details>
+              <details><summary>Xiaomi</summary>
+                <ul>
+                  <li>Xiaomi 11T</li>
+                  <li>Mi 9</li>
+                  <li>Poco M3 / Redmi 9T</li>
+                  <li>Mi Mix 2</li>
+                  <li>Mi Pad 4</li>
+                  <li>Mi 11 Lite (4G)</li>
+                  <li>Mi 9T</li>
+                  <li>Mi 8</li>
+                  <li>Xiaomi 12T Pro</li>
+                  <li>Xiaomi 13</li>
+                  <li>Mi 11X Pro</li>
+                  <li>Mi Note 3</li>
+                  <li>Mi A3</li>
+                  <li>Xiaomi 11 Pro</li>
+                  <li>Xiaomi 12S</li>
+                  <li>Xiaomi Pad 5</li>
+                  <li>Xiaomi 13 Pro</li>
+                  <li>Pad 6</li>
+                  <li>Xiaomi 12X</li>
+                  <li>Mi 10S</li>
+                  <li>Xiaomi 11T Pro</li>
+                  <li>Xiaomi 12 Pro</li>
+                </ul>
+              </details>
+            </div>
+          </div>
+
+          <div class="rom-block" data-rom="evolutionx" style="display:none">
+            <h3>EvolutionX - Marche e modelli</h3>
+            <div class="brand-list">
+              <details><summary>Google</summary>
+                <ul>
+                  <li>Pixel Fold</li>
+                  <li>Pixel Tablet</li>
+                  <li>Pixel 9 Pro</li>
+                  <li>Pixel 9</li>
+                  <li>Pixel 9 Pro XL</li>
+                  <li>Pixel 9a</li>
+                  <li>Pixel 9 Pro Fold</li>
+                  <li>Pixel 8 Pro</li>
+                  <li>Pixel 8a</li>
+                  <li>Pixel 8</li>
+                  <li>Pixel 7 Pro</li>
+                  <li>Pixel 7a</li>
+                  <li>Pixel 7</li>
+                  <li>Pixel 6 Pro</li>
+                  <li>Pixel 6a</li>
+                  <li>Pixel 6</li>
+                  <li>Pixel 5</li>
+                  <li>Pixel 4a 5G</li>
+                  <li>Pixel 4a</li>
+                  <li>Pixel 3a</li>
+                  <li>Pixel 3a XL</li>
+                  <li>Pixel 3</li>
+                  <li>Pixel 3 XL</li>
+                </ul>
+              </details>
+
+              <details><summary>Motorola</summary>
+                <ul>
+                  <li>Motorola One Vision</li>
+                  <li>Motorola One Action</li>
+                  <li>Moto G7 Play</li>
+                  <li>Moto G7</li>
+                  <li>Moto G7 Power</li>
+                  <li>Moto Z3 Play</li>
+                  <li>Moto G7 Plus</li>
+                  <li>Moto G6 Plus</li>
+                  <li>Moto X4</li>
+                  <li>Moto G53 / G53s 5G / G53y 5G</li>
+                  <li>Moto G84 5G</li>
+                  <li>Moto G82 5G</li>
+                  <li>Moto G71s</li>
+                  <li>Moto G200 5G (Edge S30)</li>
+                  <li>Motorola Edge 30</li>
+                  <li>Motorola Edge 30 Fusion</li>
+                  <li>Motorola Edge (2021)</li>
+                  <li>Moto G52</li>
+                  <li>Moto G9 / G9 Play (Lenovo K12 Note)</li>
+                  <li>Moto E7 Plus (Lenovo K12)</li>
+                  <li>Moto G32</li>
+                  <li>Moto G9 Power (Lenovo K12 Pro)</li>
+                  <li>Moto G30 (Lenovo K13 Pro)</li>
+                  <li>Moto G Power (2021)</li>
+                  <li>Moto G10 / G10 Power</li>
+                  <li>Motorola Defy (2021)</li>
+                  <li>Moto G42</li>
+                  <li>Motorola Edge 20 Pro</li>
+                  <li>Moto G100</li>
+                  <li>Motorola Edge+ (2023)</li>
+                </ul>
+              </details>
+
+              <details><summary>Nothing</summary>
+                <ul>
+                  <li>Nothing Phone (1)</li>
+                  <li>Nothing Phone (2)</li>
+                </ul>
+              </details>
+
+              <details><summary>OnePlus</summary>
+                <ul>
+                  <li>OnePlus 9</li>
+                  <li>OnePlus 9 Pro</li>
+                  <li>OnePlus 9R</li>
+                  <li>OnePlus 8T</li>
+                  <li>OnePlus 8 Pro</li>
+                  <li>OnePlus 8</li>
+                  <li>OnePlus 7T</li>
+                  <li>OnePlus 7T Pro</li>
+                  <li>OnePlus 7</li>
+                  <li>OnePlus 7 Pro</li>
+                  <li>OnePlus 5T</li>
+                  <li>OnePlus 5</li>
+                </ul>
+              </details>
+
+              <details><summary>realme</summary>
+                <ul>
+                  <li>realme 7</li>
+                  <li>realme Narzo 20 Pro</li>
+                  <li>realme Narzo 30 4G</li>
+                  <li>realme 6</li>
+                  <li>realme 6i</li>
+                  <li>realme 6s</li>
+                  <li>realme 6 Pro</li>
+                  <li>realme GT Neo 3T</li>
+                </ul>
+              </details>
+
+              <details><summary>Samsung</summary>
+                <ul>
+                  <li>Samsung Galaxy A52 5G</li>
+                  <li>Samsung Galaxy A74 (4G)</li>
+                  <li>Samsung Galaxy F62</li>
+                  <li>Samsung Galaxy Note10+</li>
+                  <li>Samsung Galaxy Note10+ 5G</li>
+                  <li>Samsung Galaxy Note10</li>
+                  <li>Samsung Galaxy S10 5G</li>
+                  <li>Samsung Galaxy S10</li>
+                  <li>Samsung Galaxy S10e</li>
+                  <li>Samsung Galaxy S10+</li>
+                  <li>Galaxy Tab S6 Lite (Wi‑Fi)</li>
+                  <li>Galaxy Tab S6 Lite (LTE)</li>
+                  <li>Galaxy S20 FE (Exynos)</li>
+                  <li>Galaxy Tab S5e (Wi‑Fi)</li>
+                  <li>Galaxy Tab S5e (LTE)</li>
+                </ul>
+              </details>
+
+              <details><summary>Xiaomi / Redmi / POCO</summary>
+                <ul>
+                  <li>Mi 9</li>
+                  <li>POCO F5 / Redmi Note 12 Turbo</li>
+                  <li>POCO X5 Pro / Redmi Note 12 Pro Speed</li>
+                  <li>Mi 9T Pro / Redmi K20 Pro</li>
+                  <li>Xiaomi 12</li>
+                  <li>Redmi Note 10 Pro / Note 10 Pro Max</li>
+                  <li>Pocophone F1</li>
+                  <li>Mi 11</li>
+                  <li>Redmi Note 11</li>
+                  <li>Redmi Note 13 Pro 5G / POCO X6 5G</li>
+                  <li>Mi A1</li>
+                  <li>Mi 10T / Mi 10T Pro / Redmi K30S Ultra</li>
+                  <li>Mi 10</li>
+                  <li>POCO M2 Pro / Redmi Note 9S / Note 9 Pro / Note 9 Pro Max / Note 10 Lite</li>
+                  <li>Redmi Note 11 Pro+ 5G / POCO X4 5G</li>
+                  <li>Redmi Note 11S / POCO M4 Pro 4G</li>
+                  <li>Redmi Note 8 / Note 8T</li>
+                  <li>Mi A3</li>
+                  <li>Redmi Note 12 Pro / Note 12 Pro+ 5G</li>
+                  <li>Mi 10 Pro</li>
+                  <li>Mi 11X Pro / Mi 11i / Redmi K40 Pro+</li>
+                  <li>Mi Note 2</li>
+                  <li>Mi Mix 2S</li>
+                  <li>Redmi 5 Plus</li>
+                  <li>POCO F5 Pro / Redmi K60</li>
+                  <li>Redmi Note 12 (4G)</li>
+                  <li>Redmi Note 4 / 4X</li>
+                  <li>Mi 9 Lite</li>
+                </ul>
+              </details>
+            </div>
+          </div>
+        </div>
+        <div class="feature" style="margin-top:12px">
+          <strong>Nota importante:</strong>
+          <p>I dispositivi riportati in questa pagina sono mostrati solo a scopo illustrativo. Per trovare i link alle build ufficiali, le istruzioni di installazione e i download corretti, visita sempre i siti ufficiali dei rispettivi progetti (LineageOS, crDroid, EvolutionX) e le pagine di supporto dedicate al tuo dispositivo.</p>
+        </div>
+
+        <div class="feature" style="margin-top:12px">
+          <strong>Nota sulla compatibilità</strong>
+          <p>La compatibilità è specifica al modello e spesso anche alla variante (es. versione regionale, carrier). Non basarti solo sul nome del dispositivo: controlla il codice modello (es. SM-G991B) e la documentazione ufficiale della ROM.</p>
+        </div>
+      </article>
+
+      <article id="risks" class="page">
+        <h2>Rischi e consigli</h2>
+        <div class="warning">
+          Attenzione: modificare il sistema comporta rischi. Segui sempre le istruzioni specifiche per il modello del tuo dispositivo.
+        </div>
+        <ul style="margin-top:10px">
+          <li>Effettua un backup completo prima di procedere.</li>
+          <li>Assicurati che la ROM sia stata rilasciata per il tuo modello esatto.</li>
+          <li>Leggi le guide ufficiali e le discussioni della community.</li>
+        </ul>
+        <details>
+          <summary>Perché si rischia di "brickare" il dispositivo</summary>
+          <p>Provare a installare una ROM non compatibile può corrompere la partizione di sistema o il bootloader e rendere il dispositivo inutilizzabile.</p>
+        </details>
+        <p style="margin-top:10px"><strong>Regola d'oro:</strong> se il dispositivo non è supportato, non provare una ROM di un altro modello — potresti brickarlo.</p>
+        <div class="feature" style="margin-top:12px">
+          <strong>Checklist prima di procedere</strong>
+          <ol>
+            <li>Verifica modello e variante del tuo dispositivo (impostazioni -> info sul telefono).</li>
+            <li>Controlla se il bootloader deve essere sbloccato e come farlo in modo sicuro.</li>
+            <li>Scarica la recovery raccomandata (es. TWRP) e la ROM ufficiale per il tuo modello.</li>
+            <li>Effettua un backup Nandroid completo dalla recovery e esporta i dati importanti.</li>
+            <li>Leggi i thread di supporto e eventuali note su bug noti o procedure speciali.</li>
+          </ol>
+        </div>
+        <div class="feature" style="margin-top:10px">
+          <strong>Rischi comuni</strong>
+          <ul>
+            <li>Perdita di dati se non si esegue un backup.</li>
+            <li>Possibile perdita della garanzia (verificare le politiche del produttore).</li>
+            <li>Brick temporaneo o permanente se si seguono istruzioni errate o si usa una ROM non compatibile.</li>
+            <li>Problemi con alcuni driver (es. fotocamera, radio) su build non complete.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">Consiglio: segui sempre le istruzioni ufficiali per il tuo dispositivo</footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function(){
+      const cards = Array.from(document.querySelectorAll('.card'));
+      const pages = Array.from(document.querySelectorAll('.page'));
+      const tabs = Array.from(document.querySelectorAll('.tab'));
+      const devicesContent = document.getElementById('devices-content');
+
+      function show(target){
+        pages.forEach(p=>p.classList.toggle('show', p.id===target));
+        cards.forEach(c=>{ const active=c.dataset.target===target; c.classList.toggle('active',active); c.setAttribute('aria-pressed', active?'true':'false'); });
+        window.scrollTo({top:0,behavior:'smooth'});
+      }
+      cards.forEach(card=>{ card.addEventListener('click', ()=> show(card.dataset.target)); card.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); show(card.dataset.target);} }); });
+
+      // devices tabs behaviour: mostra il blocco corrispondente alla tab
+      tabs.forEach(tab=>{
+        tab.addEventListener('click', ()=>{
+          tabs.forEach(t=>t.classList.toggle('active', t===tab));
+          const which = tab.dataset.which;
+          document.querySelectorAll('.rom-block').forEach(b=> b.style.display = (b.dataset.rom===which) ? '' : 'none');
+        });
+        tab.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tab.click(); } });
+      });
+
+      // default show home
+      const qp=new URLSearchParams(location.search).get('page'); if(qp && document.getElementById(qp)) show(qp);
+    });
+  </script>
+</body>
+</html>
